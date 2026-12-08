@@ -59,6 +59,7 @@ faq:
   - q: "不到 15 年可以月領嗎？"
     a: "依勞工退休金條例第 24 條，年滿 60 歲且工作年資滿 15 年以上可選擇月退休金或一次退休金；未滿 15 年只能請領一次退休金。選定後經勞保局核付就不得變更。年資以實際提繳的年資為準，中斷的年資前後合併計算。"
 related:
+  - "/zh/money/minimum-wage-2027/"
   - "/zh/money/labor-pension-voluntary-contribution-tax/"
   - "/zh/money/labor-insurance-old-age-lump-sum-vs-annuity/"
   - "/zh/money/national-pension-vs-labor-insurance/"

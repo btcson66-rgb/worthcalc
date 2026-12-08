@@ -184,6 +184,7 @@ export const directoryEntries: readonly DirectoryEntry[] = [
 
   { role: 'reference', group: 'retirement-insurance', href: '/zh/money/labor-pension-voluntary-contribution-tax/', title: '勞退自提一年省多少稅', ask: '勞退自願提繳，一年可以省下多少所得稅？' },
   { role: 'reference', group: 'retirement-insurance', href: '/zh/money/national-pension-vs-labor-insurance/', title: '國民年金與勞保老年給付', ask: '國民年金和勞保老年給付，保費與月領金額怎麼比？' },
+  { role: 'reference', group: 'retirement-insurance', href: '/zh/money/minimum-wage-2027/', title: '2027 基本工資', ask: '明年起的最低工資月薪與時薪各是多少，勞保投保薪資第一級和加班費怎麼跟著變？' },
   { role: 'reference', group: 'retirement-insurance', href: '/zh/money/nhi-premium-insured-salary-grade/', title: '健保費怎麼算', ask: '上班族每月自付的健保費，怎麼從投保金額和眷屬人數算出來？' },
   { role: 'reference', group: 'retirement-insurance', href: '/zh/money/nhi-supplementary-premium/', title: '二代健保補充保費', ask: '獎金、兼職薪資、股利、利息和租金，在什麼條件下會被扣補充保費？' },
   { role: 'reference', group: 'retirement-insurance', href: '/zh/money/savings-insurance-irr/', title: '儲蓄險 IRR', ask: '儲蓄險每年繳多少、領回多少，換算成年化報酬是多少？' },

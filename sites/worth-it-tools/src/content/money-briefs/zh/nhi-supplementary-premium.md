@@ -35,6 +35,7 @@ faq:
   - q: "兼職薪水多少才會被扣？"
     a: "健保署規定兼職薪資所得的下限是「單次給付金額達中央勞動主管機關公告基本工資」。勞動部公布 115 年 1 月 1 日起每月最低工資為 29,500 元；與前一年相比，勞動部已另公布 116 年（2027 年）1 月 1 日起調為 30,900 元，健保署對 116 年適用數字的說明請以健保署公告為準。"
 related:
+  - "/zh/money/minimum-wage-2027/"
   - "/zh/money/nhi-premium-insured-salary-grade/"
   - "/zh/money/year-end-bonus-withholding-tax/"
 draft: false

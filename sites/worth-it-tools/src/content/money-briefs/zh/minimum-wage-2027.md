@@ -6,8 +6,8 @@ cluster: "earning"
 title: "2027 基本工資：月薪 30,900 元、時薪 205 元，比 2026 多 1,400 元"
 description: "勞動部公布 2027 年（116 年）1 月 1 日起每月最低工資（俗稱基本工資）30,900 元、每小時 205 元，比 2026 年的 29,500 元、196 元多 1,400 元與 9 元。附勞保投保薪資第 1 級同步調整、加班費怎麼用新數字算。"
 answer: "勞動部 115 年 10 月 16 日發布：自 116 年 1 月 1 日（西元 2027 年 1 月 1 日）起，每月最低工資由 29,500 元調為 30,900 元，每小時最低工資由 196 元調為 205 元。與 2026 年相比，月薪多 1,400 元（調幅 4.745%）、時薪多 9 元。勞保局同步公布，勞工保險投保薪資分級表第 1 級也改為 30,900 元。2026 年 12 月 31 日以前，仍適用 29,500 元與 196 元。"
-publishAt: "2026-11-20"
-lastReviewed: "2026-11-20"
+publishAt: "2026-12-08"
+lastReviewed: "2026-12-08"
 relatedTool: "/zh/tools/salary-converter/"
 relatedToolLabel: "薪資換算計算機"
 formula: "月薪制平日每小時工資額 = 月薪 ÷ 30 ÷ 8；平日加班前 2 小時 × 4/3、再 2 小時 × 5/3；休息日前 2 小時 × 4/3、第 3 至 8 小時 × 5/3"
@@ -19,10 +19,10 @@ limits:
 sources:
   - label: "勞動部 — 歷年最低工資／基本工資調整（115 年 10 月 16 日發布，116 年 1 月 1 日起月最低工資 30,900 元、時最低工資 205 元）"
     url: "https://www.mol.gov.tw/1607/28162/28166/28180/99861/28184/29016/post"
-    verifiedDate: "2026-11-20"
+    verifiedDate: "2026-12-08"
   - label: "勞動部新聞稿 — 最低工資審議會決議自 116 年 1 月 1 日起 30,900 元、205 元（調升 1,400 元、調幅 4.745%）"
     url: "https://www.mol.gov.tw/1607/1632/1633/99195/post"
-    verifiedDate: "2026-11-20"
+    verifiedDate: "2026-12-08"
   - label: "勞動部 — 常見問答：何謂最低工資（月、時最低工資的適用範圍；議定工資低於最低工資者，以最低工資為工資數額）"
     url: "https://www.mol.gov.tw/1607/28690/2282/2284/2290/7121/post"
     verifiedDate: "2026-11-20"
@@ -37,7 +37,7 @@ sources:
     verifiedDate: "2026-11-20"
   - label: "勞動部勞工保險局 — 116 年 1 月 1 日起適用之勞保、災保投保薪資分級表等已更新（第 1 級調整為 30,900 元，原第 2 級 30,300 元刪除）"
     url: "https://www.bli.gov.tw/0110324.html"
-    verifiedDate: "2026-11-20"
+    verifiedDate: "2026-12-08"
   - label: "勞動部勞工保險局 — 自 116 年 1 月 1 日起，勞工保險費率依法調整為 13%（含就業保險費率 1%）"
     url: "https://www.bli.gov.tw/0110278.html"
     verifiedDate: "2026-11-20"
@@ -62,7 +62,7 @@ related:
   - "/zh/money/nhi-supplementary-premium/"
   - "/zh/money/nhi-premium-insured-salary-grade/"
   - "/zh/money/labor-pension-contribution-wage-table/"
-draft: true
+draft: false
 ---
 
 ## 2027 與 2026 的最低工資對照

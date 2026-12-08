@@ -26,6 +26,7 @@ faq:
   - q: "公司幫我付多少？"
     a: "負擔金額表同一列另列投保單位負擔金額。投保金額 45,800 元時，投保單位負擔 2,216 元、政府補助 369 元。表中註明，投保單位負擔金額含本人及平均眷屬人數 0.56 人，合計 1.56 人。"
 related:
+  - "/zh/money/minimum-wage-2027/"
   - "/zh/money/nhi-supplementary-premium/"
   - "/zh/money/labor-pension-contribution-wage-table/"
 draft: false

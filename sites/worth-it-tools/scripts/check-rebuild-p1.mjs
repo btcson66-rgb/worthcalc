@@ -33,7 +33,9 @@ const origin = 'https://worthcalc.win';
 const csvPath = join(projectRoot, 'docs', 'audits', 'worthcalc-rebuild-p1-disposition-2026-10-15.csv');
 const workflowPath = join(repoRoot, '.github', 'workflows', 'deploy-worthcalc.yml');
 const briefsDir = join(projectRoot, 'src', 'content', 'money-briefs');
-const REBUILD_DATE = '2026-10-15';
+// 2026-12-08：重建實驗於 2026-12-07 判定點結束（Company Vault/05_Experiments/2026-W42-seo-rebuild-funnytools-worthcalc.md），
+// 內容凍結解除，凍結日期改為判定後的實際發布日。頁面的 publishAt 一律寫實際發布日，不得改早。
+const REBUILD_DATE = '2026-12-08';
 const RETIRED_LOCALES = ['es', 'fr', 'de', 'hi', 'ar'];
 const LEGAL_SLUGS = new Set(['about', 'privacy', 'terms', 'contact', 'disclaimer', 'changelog']);
 const ACTIONS = /^(keep|rewrite|remove|merge_into:https:\/\/worthcalc\.win\/\S*)$/;

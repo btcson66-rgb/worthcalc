@@ -41,6 +41,7 @@ export const MONEY_ANCHORS: Record<string, MoneyAnchor> = {
   'labor-pension-contribution-wage-table': { anchor: '勞退提繳工資分級表', note: '月提繳工資怎麼分級，雇主提繳與自提各自怎麼算。' },
   'labor-pension-voluntary-contribution-tax': { anchor: '勞退自提 6% 節稅', note: '勞退自提 6% 從所得額扣除，一年能省多少稅。' },
   'land-value-tax-owner-occupied-rate': { anchor: '地價稅自用住宅稅率', note: '自用住宅優惠稅率要申請，沒申請就按一般稅率。' },
+  'minimum-wage-2027': { anchor: '2027 基本工資', note: '最低工資調整後，月薪、時薪、勞保投保薪資第一級和加班費怎麼對照。' },
   'mortgage-grace-period-end-payment': { anchor: '房貸寬限期結束月付', note: '寬限期結束後月付會跳多少，用還本付息期的月付先算好。' },
   'mortgage-prepay-vs-invest': { anchor: '房貸提前還款 vs 定存', note: '多一筆錢，提前還房貸與放定存，一年的差額怎麼比。' },
   'mortgage-refinance-break-even': { anchor: '房貸轉貸回本試算', note: '轉貸要付的設定費、代書費與違約金，幾個月才回本。' },
@@ -78,6 +79,7 @@ export const BRIDGE_MAP: Record<string, string[]> = {
     'house-tax-owner-occupied-vs-non',
     'land-value-tax-owner-occupied-rate',
     'tpass-commuter-pass-breakeven',
+    'minimum-wage-2027',
     'nhi-supplementary-premium',
     'nhi-premium-insured-salary-grade',
     'year-end-bonus-withholding-tax',
@@ -154,6 +156,7 @@ export const BRIDGE_MAP: Record<string, string[]> = {
     'rent-subsidy-300b-amount',
   ],
   '/tools/salary-converter': [
+    'minimum-wage-2027',
     'nhi-premium-insured-salary-grade',
     'nhi-supplementary-premium',
     'year-end-bonus-withholding-tax',

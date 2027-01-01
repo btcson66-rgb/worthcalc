@@ -46,12 +46,12 @@ test('就業保險法 §16: 6 months, 9 when 45 or older at leaving or holding a
   assert.equal(BENEFIT_MONTHS_AGE45_OR_DISABLED, 9);
 });
 
-test('勞工保險投保薪資分級表 (115-01-01): eleven grades, top 45,800 from 43,901 up', () => {
-  assert.equal(INSURED_SALARY_TABLE.length, 11);
+test('勞工保險投保薪資分級表 (116-01-01): ten grades, top 45,800 from 43,901 up', () => {
+  assert.equal(INSURED_SALARY_TABLE.length, 10);
   assert.equal(INSURED_SALARY_CAP, 45800);
-  const expected = [[29000, 29500], [29500, 29500], [29501, 30300], [30300, 30300], [30301, 31800], [32000, 33300], [33300, 33300], [34800, 34800], [36300, 36300], [38200, 38200], [40100, 40100], [42000, 42000], [43900, 43900], [43901, 45800], [52000, 45800], [1000000, 45800]];
+  const expected = [[29000, 30900], [30900, 30900], [30901, 31800], [31800, 31800], [32000, 33300], [33300, 33300], [34800, 34800], [36300, 36300], [38200, 38200], [40100, 40100], [42000, 42000], [43900, 43900], [43901, 45800], [52000, 45800], [1000000, 45800]];
   for (const [pay, grade] of expected) assert.equal(insuredSalaryFor(pay), grade, String(pay));
-  assert.equal(MIN_WAGE_MONTHLY, 29500);
+  assert.equal(MIN_WAGE_MONTHLY, 30900);
   // every grade is its own upper bound except the last
   for (const [upper, insured] of INSURED_SALARY_TABLE.slice(0, -1)) assert.equal(upper, insured);
 });
@@ -152,7 +152,7 @@ test('irregular-income example arithmetic printed on the page', () => {
 test('the page: calculator first, every rule dated 2026-10-17, no 3/6-month verdict, no FAQPage/HowTo, no stub links', () => {
   assert.ok(page.indexOf('<TWEmergencyFundCalculator />') < page.indexOf('<h2>失業給付：誰領得到、領多少、領多久</h2>'));
   const dates = [...page.matchAll(/verifiedDate: checked/g)].length;
-  assert.equal(dates, 10);
+  assert.equal(dates, 8); // the two annual tables (投保薪資, 最低工資) carry their own later dates
   assert.ok(page.includes("const checked = '2026-10-17';"));
   for (const url of [
     'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0050021',
@@ -162,7 +162,7 @@ test('the page: calculator first, every rule dated 2026-10-17, no 3/6-month verd
     'https://www.bli.gov.tw/0101716.html',
     'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030020&flno=12',
     'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&flno=16',
-    'https://www.mol.gov.tw/1607/28162/28166/28180/70460/76761/76833/post',
+    'https://www.mol.gov.tw/1607/28162/28166/28180/99861/28184/29016/post',
     'https://www.cdic.gov.tw/main_ch/docdetail.aspx?uid=33&pid=8&docid=9',
     'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0380001&flno=47-1',
   ]) assert.ok(page.includes(url), url);

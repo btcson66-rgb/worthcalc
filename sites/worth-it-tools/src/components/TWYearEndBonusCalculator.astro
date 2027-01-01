@@ -1,0 +1,78 @@
+---
+/*
+ * 年終獎金實拿試算 (2027-01-01). Arithmetic: src/lib/twBonusMath.mjs, tested by tests/tw-bonus-math.test.mjs.
+ * The defaults reproduce the 200,000 row of the table in the brief.
+ */
+---
+
+<section class="calc" data-tw-year-end-bonus aria-labelledby="yb-heading">
+  <header>
+    <h2 id="yb-heading">2027 年終獎金實拿試算</h2>
+    <p>一次算出薪資單上會少掉的兩筆錢：先扣的 5% 所得稅，和二代健保補充保費。</p>
+  </header>
+
+  <div class="calc__body">
+    <div class="calc__controls">
+      <label><span>這次發的年終獎金（元）</span><input id="yb-bonus" type="number" inputmode="numeric" min="0" step="1000" value="200000" /></label>
+      <label><span>目前的健保投保金額（元，看薪資單或健保快易通）</span><input id="yb-insured" type="number" inputmode="numeric" min="0" step="100" value="45800" /></label>
+      <label><span>今年在同一家公司已領過的其他獎金（元）</span><input id="yb-earlier" type="number" inputmode="numeric" min="0" step="1000" value="0" /></label>
+      <label><span>你的綜所稅級距（估算報稅時補退用）</span>
+        <select id="yb-rate">
+          <option value="0">不用繳稅（0%）</option>
+          <option value="0.05">5%（淨額 61 萬元以下）</option>
+          <option value="0.12" selected>12%（61 萬到 138 萬元）</option>
+          <option value="0.2">20%（138 萬到 277 萬元）</option>
+          <option value="0.3">30%（277 萬到 519 萬元）</option>
+          <option value="0.4">40%（519 萬元以上）</option>
+        </select>
+      </label>
+      <p class="calc__note is-wide">適用有固定雇主的受僱者、2027 年在台灣境內居住者領取的年終。職業工會、雇主與非居住者的規則不同。</p>
+    </div>
+
+    <div class="calc__results" aria-live="polite">
+      <p class="yb-main" id="yb-main">—</p>
+      <dl>
+        <div><dt>先扣的所得稅（5%）</dt><dd id="yb-withheld">—</dd></div>
+        <div><dt>二代健保補充保費（2.11%）</dt><dd id="yb-premium">—</dd></div>
+        <div><dt>獎金免扣補充保費的額度（投保金額 × 4）</dt><dd id="yb-exempt">—</dd></div>
+        <div><dt>這筆年終最後大約負擔的所得稅</dt><dd id="yb-final">—</dd></div>
+        <div><dt>2028 年 5 月報稅時，這筆大約</dt><dd id="yb-settle">—</dd></div>
+      </dl>
+      <p class="yb-note"><strong>估算僅供參考，以公司扣繳與國稅局、健保署核定為準。</strong>最後負擔的所得稅是「年終 × 你選的級距」，沒有處理年終讓你跨進下一個級距的情形。</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { BONUS_WITHHOLDING_THRESHOLD, bonusTakeHome } from '../lib/twBonusMath.mjs';
+
+  const root = document.querySelector<HTMLElement>('[data-tw-year-end-bonus]');
+  if (root) {
+    const el = <T extends HTMLElement>(id: string) => root.querySelector<T>(`#${id}`)!;
+    const ids = ['yb-bonus', 'yb-insured', 'yb-earlier', 'yb-rate'];
+    const val = (id: string) => Number(el<HTMLInputElement | HTMLSelectElement>(id).value);
+    const yuan = new Intl.NumberFormat('zh-TW', { maximumFractionDigits: 0 });
+    const money = (n: number) => `${yuan.format(n)} 元`;
+
+    const render = () => {
+      const r = bonusTakeHome({ bonus: val('yb-bonus'), insuredSalary: val('yb-insured'), earlierBonuses: val('yb-earlier'), marginalRate: val('yb-rate') });
+      el('yb-main').textContent = `實際入帳約 ${money(r.takeHome)}`;
+      el('yb-withheld').textContent = r.withheld > 0 ? money(r.withheld) : `0 元（未達 ${yuan.format(BONUS_WITHHOLDING_THRESHOLD)} 元）`;
+      el('yb-premium').textContent = r.premium > 0 ? `${money(r.premium)}（超額 ${yuan.format(r.premiumBase)} 元）` : '0 元（沒有超過 4 倍）';
+      el('yb-exempt').textContent = money(r.exempt);
+      el('yb-final').textContent = money(r.finalTax);
+      el('yb-settle').textContent = r.settlement > 0 ? `還要補 ${money(r.settlement)}` : r.settlement < 0 ? `可退 ${money(-r.settlement)}` : '剛好打平';
+    };
+
+    ids.forEach((id) => el(id).addEventListener('input', render));
+    render();
+  }
+</script>
+
+<style>
+  .calc__results > * { min-width: 0; }
+  .calc__results dl > div { flex-wrap: wrap; }
+  .calc__results dd { margin: 0; min-width: 0; overflow-wrap: anywhere; text-align: end; white-space: normal; }
+  .yb-main { margin: 0; font-size: 1.25rem; font-weight: 750; }
+  .yb-note { margin: 0; font-size: 0.9rem; color: var(--color-muted); }
+</style>

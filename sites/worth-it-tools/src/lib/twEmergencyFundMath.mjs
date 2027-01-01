@@ -23,14 +23,13 @@ export const BENEFIT_MONTHS_AGE45_OR_DISABLED = 9;
 export const AGE_FOR_LONGER_BENEFIT = 45;
 
 /**
- * 勞工保險投保薪資分級表, 自 115 年 1 月 1 日施行 (114 年 11 月 21 日勞動部勞動保 2 字第 1140091863 號令修正發布;
- * https://www.bli.gov.tw/0005475.html -> https://www.bli.gov.tw/Files/25661, 2026-10-17). 就業保險的月投保薪資準用勞工保險規定
+ * 勞工保險投保薪資分級表, 自 116 年 1 月 1 日施行 (115 年 11 月 17 日勞動部勞動保 2 字第 1150092891 號令修正發布;
+ * https://www.bli.gov.tw/0005475.html -> https://www.bli.gov.tw/Files/26684, 2027-01-01). 就業保險的月投保薪資準用勞工保險規定
  * (勞保局常見問答 6). Rows: [月薪資總額上限 (null = 以上), 月投保薪資]. Table note 2-4 (職訓受訓者、部分工時、庇護性就業) are not modelled.
  */
 /** @type {ReadonlyArray<readonly [number | null, number]>} */
 export const INSURED_SALARY_TABLE = Object.freeze([
-  [29500, 29500],
-  [30300, 30300],
+  [30900, 30900],
   [31800, 31800],
   [33300, 33300],
   [34800, 34800],
@@ -43,8 +42,8 @@ export const INSURED_SALARY_TABLE = Object.freeze([
 ]);
 export const INSURED_SALARY_CAP = 45800;
 
-/** 勞動部最低工資, 自 115 年 1 月 1 日起: 每月 29,500 元 (114 年 10 月 21 日發布). */
-export const MIN_WAGE_MONTHLY = 29500;
+/** 勞動部最低工資, 自 116 年 1 月 1 日起: 每月 30,900 元 (115 年 10 月 16 日發布). */
+export const MIN_WAGE_MONTHLY = 30900;
 
 /** 勞工退休金條例 第 12 條: 新制資遣費每滿 1 年 1/2 個月平均工資, 未滿 1 年比例計給, 最高 6 個月. */
 export const SEVERANCE_MONTHS_PER_YEAR = 0.5;
@@ -58,7 +57,7 @@ export function safeNumber(value, fallback = 0) {
   return Number.isFinite(n) ? n : fallback;
 }
 
-/** 月投保薪資 (the table row) for a monthly pay total, 115 table. Pay below the minimum wage uses special tiers that are not modelled: returns the first row. */
+/** 月投保薪資 (the table row) for a monthly pay total, 116 table. Pay below the minimum wage uses special tiers that are not modelled: returns the first row. */
 /** @param {number | string} monthlyPay @returns {number} */
 export function insuredSalaryFor(monthlyPay) {
   const pay = Math.max(0, safeNumber(monthlyPay));

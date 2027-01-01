@@ -127,6 +127,7 @@ export const directoryEntries: readonly DirectoryEntry[] = [
   { role: 'tool', group: 'savings-emergency', href: '/zh/tools/budget-builder/', title: '不固定收入預算建立器', ask: '收入忽高忽低，把年繳、季繳帳單攤平後，每個月該留多少？' },
 
   { role: 'tool', group: 'income-tax', href: '/zh/tools/salary-converter/', title: '時薪月薪年薪換算', ask: '月薪、日薪、時薪、年薪怎麼互相換算，平日與休息日的加班費依勞基法是多少？' },
+  { role: 'tool', group: 'income-tax', href: '/zh/money/year-end-bonus-withholding-tax/', title: '年終獎金實拿試算', ask: '年終發下來，先扣的所得稅和二代健保補充保費各是多少，實際入帳多少？' },
 
   // ---- 指南：先弄懂怎麼判斷 -------------------------------------------------
   { role: 'guide', group: 'credit-installment', href: '/zh/annual-fee-card-breakeven/', title: '信用卡年費要刷多少才回本', ask: '續年費卡，比起改用免年費卡，真正的回本刷卡額是多少？' },
@@ -193,7 +194,6 @@ export const directoryEntries: readonly DirectoryEntry[] = [
 
   { role: 'reference', group: 'income-tax', href: '/zh/money/dependent-exemption-tax-savings/', title: '扶養親屬免稅額', ask: '多報一位扶養親屬，可以省下多少所得稅？' },
   { role: 'reference', group: 'income-tax', href: '/zh/money/itemized-vs-standard-deduction/', title: '列舉扣除還是標準扣除', ask: '綜合所得稅報稅時，選列舉扣除還是標準扣除比較省？' },
-  { role: 'reference', group: 'income-tax', href: '/zh/money/year-end-bonus-withholding-tax/', title: '年終獎金的扣繳稅', ask: '年終獎金發下來時先被扣的稅，和最後要繳的稅是同一筆嗎？' },
 ];
 
 export const roleMeta: Record<DirectoryRole, { dir: string; name: string; short: string; job: string }> = {

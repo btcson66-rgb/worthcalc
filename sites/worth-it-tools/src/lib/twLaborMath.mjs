@@ -9,9 +9,10 @@
  */
 
 /**
- * 勞工退休金月提繳分級表, in force from 115-01-01 (2026-01-01).
- * 民國 114-11-24 勞動部勞動福 3 字第 1140153598 號令修正發布。
- * Source: https://www.bli.gov.tw/0013083.html -> https://www.bli.gov.tw/Files/25709
+ * 勞工退休金月提繳分級表, in force from 116-01-01 (2027-01-01).
+ * 民國 115-11-20 勞動部勞動福 3 字第 1150154418 號令修正發布 (read 2027-01-01).
+ * Source: https://www.bli.gov.tw/0013083.html -> https://www.bli.gov.tw/Files/26719
+ * Only change from the 115 table: grade 26 tops out at 30,900 (was 30,300), so grade 27 starts at 30,901.
  * Row: [級, 實際工資下限, 實際工資上限 (null = 以上), 月提繳工資].
  * Table note 二: amounts are in NT$, rounded half up below the dollar.
  */
@@ -42,8 +43,8 @@ export const PENSION_WAGE_TABLE = [
   [23, 26401, 27600, 27600],
   [24, 27601, 28590, 28590],
   [25, 28591, 29500, 29500],
-  [26, 29501, 30300, 30300],
-  [27, 30301, 31800, 31800],
+  [26, 29501, 30900, 30900],
+  [27, 30901, 31800, 31800],
   [28, 31801, 33300, 33300],
   [29, 33301, 34800, 34800],
   [30, 34801, 36300, 36300],

@@ -27,31 +27,31 @@ test('the guide example already on the page (NT$60,000 / 52,000 / 5,000, 160 + 8
   assert.equal(trueHourly({ takeHome: 52000, workCosts: 5000, paidHours: 160, unpaidHours: 8, commuteHours: 10 }).toFixed(2), '264.04');
 });
 
-test('勞動部 115 年最低工資: 29,500 / 月, 196 / 小時', () => {
-  assert.equal(MIN_WAGE_MONTHLY, 29500);
-  assert.equal(MIN_WAGE_HOURLY, 196);
+test('勞動部 116 年最低工資: 30,900 / 月, 205 / 小時', () => {
+  assert.equal(MIN_WAGE_MONTHLY, 30900);
+  assert.equal(MIN_WAGE_HOURLY, 205);
   for (const text of ['每月最低工資 {n0(MIN_WAGE_MONTHLY)} 元、每小時最低工資 {MIN_WAGE_HOURLY} 元', '只指正常工作時間內的報酬', '每週正常工時不超過 40 小時']) assert.ok(page.includes(text), text);
 });
 
-test('情境一: 時薪 196、每天 4 小時 x 22 天 = 88 小時 = 17,248; 通勤 22 小時、2,200 元 -> 136.80', () => {
+test('情境一: 時薪 205、每天 4 小時 x 22 天 = 88 小時 = 18,040; 通勤 22 小時、2,200 元 -> 144.00', () => {
   assert.equal(22 * 4, 88);
-  assert.equal(196 * 88, 17248);
+  assert.equal(205 * 88, 18040);
   assert.equal(commuteHoursFor({ roundTripHoursPerDay: 1, days: 22 }), 22);
   assert.equal(100 * 22, 2200);
-  const t = trueHourly({ takeHome: 17248, workCosts: 2200, paidHours: 88, commuteHours: 22 });
-  assert.equal(t.toFixed(2), '136.80');
-  assert.equal(17248 - 2200, 15048);
+  const t = trueHourly({ takeHome: 18040, workCosts: 2200, paidHours: 88, commuteHours: 22 });
+  assert.equal(t.toFixed(2), '144.00');
+  assert.equal(18040 - 2200, 15840);
   assert.equal(88 + 22, 110);
-  assert.equal(Math.round(196 - t), 59);
+  assert.equal(Math.round(205 - t), 61);
   assert.ok(page.includes('const s1 = { days: 22, shift: 4, trip: 1, tripCost: 100 };'));
 });
 
-test('情境二: 月薪 29,500、160 小時、通勤 33 小時、2,640 元 -> 表面 184.38, 真實 139.17', () => {
+test('情境二: 月薪 30,900、160 小時、通勤 33 小時、2,640 元 -> 表面 193.13, 真實 146.42', () => {
   assert.equal(commuteHoursFor({ roundTripHoursPerDay: 1.5, days: 22 }), 33);
   assert.equal(120 * 22, 2640);
-  assert.equal(surfaceHourly({ grossPay: 29500, paidHours: 160 }).toFixed(2), '184.38');
-  assert.equal(trueHourly({ takeHome: 29500, workCosts: 2640, paidHours: 160, commuteHours: 33 }).toFixed(2), '139.17');
-  assert.equal(29500 - 2640, 26860);
+  assert.equal(Math.round(surfaceHourly({ grossPay: 30900, paidHours: 160 }) * 100) / 100, 193.13);
+  assert.equal(trueHourly({ takeHome: 30900, workCosts: 2640, paidHours: 160, commuteHours: 33 }).toFixed(2), '146.42');
+  assert.equal(30900 - 2640, 28260);
   assert.equal(160 + 33, 193);
   assert.ok(page.includes('const s2 = { days: 22, trip: 1.5, tripCost: 120, paid: 160 };'));
 });
@@ -73,7 +73,7 @@ test('sources: 勞基法 §24 and §30, 最低工資 pages, all dated 2026-10-17
   const zhGuide = guides.slice(guides.indexOf('export const trueHourlyWageGuides'), guides.indexOf('export const raiseInflationGuides'));
   const zhPart = zhGuide.slice(zhGuide.indexOf('  zh: {'));
   for (const url of [
-    'https://www.mol.gov.tw/1607/28162/28166/28180/70460/76761/76833/post',
+    'https://www.mol.gov.tw/1607/28162/28166/28180/99861/28184/29016/post',
     'https://www.mol.gov.tw/1607/28690/2282/2284/2290/7121/post',
     'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&flno=24',
     'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&flno=30',

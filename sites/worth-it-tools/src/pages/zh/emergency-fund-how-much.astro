@@ -62,11 +62,11 @@ const sources = [
   { label: '全國法規資料庫 — 就業保險法（修正日期 民國 111 年 1 月 12 日）：第 5 條被保險人、第 11 條請領條件與非自願離職、第 16 條給付比率與期間、第 17 條另有工作收入的扣減、第 19-1 條眷屬加給、第 20 條起算日', url: 'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0050021', verifiedDate: checked },
   { label: '勞保局 — 失業給付「給付標準及期間」（頁面標示最後更新 2023-01-17）', url: 'https://www.bli.gov.tw/0005071.html', verifiedDate: checked },
   { label: '勞保局 — 失業給付常見問答 11：眷屬加給的條件與官方算例（頁面標示最後更新 2023-11-30）', url: 'https://www.bli.gov.tw/0102796.html', verifiedDate: checked },
-  { label: '勞保局 — 勞工保險投保薪資分級表（115 年 1 月 1 日起適用；最高月投保薪資 45,800 元）', url: 'https://www.bli.gov.tw/0005475.html', verifiedDate: checked },
+  { label: '勞保局 — 勞工保險投保薪資分級表（116 年 1 月 1 日起適用；最高月投保薪資 45,800 元）', url: 'https://www.bli.gov.tw/0005475.html', verifiedDate: '2027-01-01' },
   { label: '勞保局 — 就業保險常見問答 6：就業保險的月投保薪資準用勞工保險規定', url: 'https://www.bli.gov.tw/0101716.html', verifiedDate: checked },
   { label: '全國法規資料庫 — 勞工退休金條例第 12 條（新制資遣費：每滿一年發給二分之一個月平均工資，最高六個月）', url: 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030020&flno=12', verifiedDate: checked },
   { label: '全國法規資料庫 — 勞動基準法第 16 條（預告期間）與第 2 條第 4 款（平均工資）', url: 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&flno=16', verifiedDate: checked },
-  { label: '勞動部 — 歷年最低工資：115 年 1 月 1 日起每月 29,500 元（114 年 10 月 21 日發布）', url: 'https://www.mol.gov.tw/1607/28162/28166/28180/70460/76761/76833/post', verifiedDate: checked },
+  { label: '勞動部 — 歷年最低工資：116 年 1 月 1 日起每月 30,900 元（115 年 10 月 16 日發布）', url: 'https://www.mol.gov.tw/1607/28162/28166/28180/99861/28184/29016/post', verifiedDate: '2026-12-08' },
   { label: '中央存款保險公司 — 存款人權益保障：每一存款人在同一家要保機構的存款本金及利息，合計最高保額新臺幣 300 萬元', url: 'https://www.cdic.gov.tw/main_ch/docdetail.aspx?uid=33&pid=8&docid=9', verifiedDate: checked },
   { label: '全國法規資料庫 — 銀行法第 47-1 條（信用卡循環信用利率不得超過年利率 15%）', url: 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0380001&flno=47-1', verifiedDate: checked },
 ];
@@ -106,8 +106,8 @@ const trustBlock = {
     <li><strong>金額（第 16 條）：</strong>離職辦理退保當月起前 6 個月平均月投保薪資的 60%，按月發給。有受你扶養、無工作收入的父母、配偶、未成年子女或身心障礙子女，每 1 人加給 10%，最多加到 20%（第 19-1 條）。</li>
     <li><strong>期間（第 16 條）：</strong>最長 6 個月；離職辦理退保時已年滿 45 歲，或領有社政主管機關核發的身心障礙證明者，最長 {BENEFIT_MONTHS_AGE45_OR_DISABLED} 個月。經濟不景氣大量失業時，中央主管機關可以延長，所以延長與否要看當時的公告，本頁不預設。</li>
     <li><strong>起算日（第 20 條）：</strong>從求職登記之日起算的第 15 日開始，前 14 天沒有給付。</li>
-    <li><strong>邊領邊做（第 17 條）：</strong>失業期間另有工作，每月工作收入超過基本工資（115 年每月 {n0(MIN_WAGE_MONTHLY)} 元）就不能領；沒超過的話，該月工作收入加失業給付的總額中，超過平均月投保薪資 80% 的部分會被扣掉，但總額低於基本工資則不扣。</li>
-    <li><strong>月投保薪資有上限：</strong>就業保險的月投保薪資準用勞工保險規定；115 年 1 月 1 日起的分級表最高一級是 {n0(INSURED_SALARY_CAP)} 元（月薪資總額 43,901 元以上都按這一級）。所以單身者的失業給付，每月最多 {n0(INSURED_SALARY_CAP)} × 60% = {n0(monthlyBenefit({ avgInsuredSalary: INSURED_SALARY_CAP }))} 元；有 2 位以上受扶養眷屬最多 {n0(monthlyBenefit({ avgInsuredSalary: INSURED_SALARY_CAP, dependents: 2 }))} 元。</li>
+    <li><strong>邊領邊做（第 17 條）：</strong>失業期間另有工作，每月工作收入超過基本工資（116 年每月 {n0(MIN_WAGE_MONTHLY)} 元）就不能領；沒超過的話，該月工作收入加失業給付的總額中，超過平均月投保薪資 80% 的部分會被扣掉，但總額低於基本工資則不扣。</li>
+    <li><strong>月投保薪資有上限：</strong>就業保險的月投保薪資準用勞工保險規定；116 年 1 月 1 日起的分級表最高一級是 {n0(INSURED_SALARY_CAP)} 元（月薪資總額 43,901 元以上都按這一級）。所以單身者的失業給付，每月最多 {n0(INSURED_SALARY_CAP)} × 60% = {n0(monthlyBenefit({ avgInsuredSalary: INSURED_SALARY_CAP }))} 元；有 2 位以上受扶養眷屬最多 {n0(monthlyBenefit({ avgInsuredSalary: INSURED_SALARY_CAP, dependents: 2 }))} 元。</li>
   </ul>
   <p>
     勞保局常見問答 11 有一個官方算例：平均月投保薪資 30,000 元、扶養 2 名眷屬，原本領 30,000 × 60% = {n0(officialBase)} 元，加給 30,000 × 10% × 2 = {n0(official - officialBase)} 元，合計 {n0(official)} 元（平均月投保薪資的 80%）。計算機用同一個函式算出同樣的 {n0(official)} 元。

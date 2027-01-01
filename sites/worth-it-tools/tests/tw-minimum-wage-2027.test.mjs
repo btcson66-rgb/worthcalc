@@ -88,3 +88,19 @@ test('every overtime figure on the brief is recomputed from the official wage', 
   assert.ok(brief.includes(`| 每日 8 小時的日薪 | 205 × 8 | ${(205 * 8).toLocaleString('en-US')} 元 |`));
   assert.ok(brief.includes(`| ${f2((205 * 8 * 5 * 52) / 12)} 元 |`));
 });
+
+test('the 2027 payroll table on the brief adds up and matches the published shares', () => {
+  // 勞保局 116 年分擔金額表 (Files/26672), 30,900 元級, 30 日: 勞工 804 / 單位 2,812 = each insurance rounded on its own
+  assert.equal(Math.round(30900 * 0.12 * 0.2) + Math.round(30900 * 0.01 * 0.2), 804);
+  assert.equal(Math.round(30900 * 0.12 * 0.7) + Math.round(30900 * 0.01 * 0.7), 2812);
+  // 健保署 116 年負擔金額表, 第 1 級: 本人 479 / 投保單位 1,495 (1.56 人)
+  assert.equal(Math.round(30900 * 0.0517 * 0.3), 479);
+  assert.equal(Math.round(30900 * 0.0517 * 0.6 * 1.56), 1495);
+  assert.equal(Math.round(30900 * 0.06), 1854);
+  assert.equal(804 + 479, 1283);
+  assert.equal(2812 + 1495 + 1854, 6161);
+  assert.equal(30900 - 1283, 29617);
+  assert.equal(30900 + 6161, 37061);
+  assert.ok(30900 * 12 < 101000 + 136000 + 227000);
+  for (const text of ['| 804 元 | 2,812 元 |', '| 479 元 | 1,495 元 |', '| **1,283 元** | **6,161 元** |', '= 29,617 元', '= 37,061 元', '30,900 × 12 = 370,800 元']) assert.ok(brief.includes(text), text);
+});

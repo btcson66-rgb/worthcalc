@@ -85,32 +85,32 @@ test('算例二 (the calculator defaults): 月薪 36,000, 平日 10 天 x 3 小�
   }
 });
 
-test('算例三: 月薪 29,500 (基本工資)', () => {
-  const r = convertSalary({ basis: 'monthly', amount: 29500 });
-  near(r.daily, 983.3333333333334);
-  near(r.hourly, 122.91666666666667);
+test('算例三: 月薪 30,900 (2027 基本工資)', () => {
+  const r = convertSalary({ basis: 'monthly', amount: 30900, asOf: '2027-01-01' });
+  near(r.daily, 1030);
+  near(r.hourly, 128.75);
   assert.equal(r.belowFloor, false);
   assert.equal(r.floorGap, 0);
-  near(weekdayOvertimeForDay(r.hourly, 2), 327.7777777777777);
-  near(weekdayOvertimeForDay(r.hourly, 2) * 10, 3277.777777777778);
-  for (const text of ['| 日薪 | 29,500 ÷ 30 | 983.33 元 |', '| 平日每小時工資額 | 29,500 ÷ 30 ÷ 8 | 122.92 元 |', '| 平日加班 2 小時 | 122.9167 × 4/3 × 2 | 327.78 元 |', '| 一個月 10 天 | 327.78 × 10 | 約 3,278 元 |']) {
+  near(weekdayOvertimeForDay(r.hourly, 2), 343.3333333333333);
+  near(weekdayOvertimeForDay(r.hourly, 2) * 10, 3433.333333333333);
+  for (const text of ['| 日薪 | 30,900 ÷ 30 | 1,030 元 |', '| 平日每小時工資額 | 30,900 ÷ 30 ÷ 8 | 128.75 元 |', '| 平日加班 2 小時 | 128.75 × 4/3 × 2 | 343.33 元 |', '| 一個月 10 天 | 343.33 × 10 | 約 3,433 元 |']) {
     assert.ok(md.includes(text), text);
   }
-  assert.equal(f(weekdayOvertimeForDay(r.hourly, 2) * 10), '3,278');
+  assert.equal(f(weekdayOvertimeForDay(r.hourly, 2) * 10), '3,433');
 });
 
-test('算例四: 時薪 196, 每日 8 小時 x 每週 5 天 x 52 週', () => {
-  const r = convertSalary({ basis: 'hourly', amount: 196, hoursPerDay: 8, daysPerWeek: 5, weeks: 52 });
-  assert.equal(r.daily, 1568);
-  assert.equal(r.annualGross, 407680);
-  near(r.monthly, 33973.333333333336);
+test('算例四: 時薪 205, 每日 8 小時 x 每週 5 天 x 52 週', () => {
+  const r = convertSalary({ basis: 'hourly', amount: 205, hoursPerDay: 8, daysPerWeek: 5, weeks: 52, asOf: '2027-01-01' });
+  assert.equal(r.daily, 1640);
+  assert.equal(r.annualGross, 426400);
+  near(r.monthly, 35533.333333333336);
   assert.equal(r.weeklyHours, 40);
   assert.equal(r.belowFloor, false);
-  near(weekdayOvertimeForDay(196, 3), 849.3333333333333);
-  near(restDayOvertimeForVisit(196, 4), 1176);
-  assert.equal(196 * 8, 1568);
-  assert.equal(1568 * 5 * 52, 407680);
-  for (const text of ['| 日薪 | 196 × 8 | 1,568 元 |', '| 年薪（不含加班與年終） | 1,568 × 5 × 52 | 407,680 元 |', '| 月平均 | 407,680 ÷ 12 | 33,973.33 元 |', '| 平日加班 3 小時 | 196 × 4/3 × 2 + 196 × 5/3 × 1 | 849.33 元 |', '| 休息日出勤 4 小時 | 196 × 4/3 × 2 + 196 × 5/3 × 2 | 1,176 元 |']) {
+  near(weekdayOvertimeForDay(205, 3), 888.3333333333333);
+  near(restDayOvertimeForVisit(205, 4), 1230);
+  assert.equal(205 * 8, 1640);
+  assert.equal(1640 * 5 * 52, 426400);
+  for (const text of ['| 日薪 | 205 × 8 | 1,640 元 |', '| 年薪（不含加班與年終） | 1,640 × 5 × 52 | 426,400 元 |', '| 月平均 | 426,400 ÷ 12 | 35,533.33 元 |', '| 平日加班 3 小時 | 205 × 4/3 × 2 + 205 × 5/3 × 1 | 888.33 元 |', '| 休息日出勤 4 小時 | 205 × 4/3 × 2 + 205 × 5/3 × 2 | 1,230 元 |']) {
     assert.ok(md.includes(text), text);
   }
 });
@@ -144,12 +144,12 @@ test('實際工時時薪: 月薪 36,000 -> 每週 40 小時 207.69, 48 小時 17
   for (const text of ['月薪 36,000 元，日薪 1,200 元，時薪 150 元', '每週 40 小時是 432,000 ÷ 2,080 = 207.69 元', '每週 48 小時是 432,000 ÷ 2,496 = 173.08 元']) assert.ok(article.includes(text), text);
 });
 
-test('算例六: 時薪 180, 每日 4 小時 x 5 天 x 52 週 -> 低於 196', () => {
-  const r = convertSalary({ basis: 'hourly', amount: 180, hoursPerDay: 4, daysPerWeek: 5, weeks: 52 });
+test('算例六: 時薪 180, 每日 4 小時 x 5 天 x 52 週 -> 低於 205', () => {
+  const r = convertSalary({ basis: 'hourly', amount: 180, hoursPerDay: 4, daysPerWeek: 5, weeks: 52, asOf: '2027-01-01' });
   assert.equal(r.annualGross, 187200);
   assert.equal(r.monthly, 15600);
   assert.equal(r.belowFloor, true);
-  assert.equal(r.floorGap, -16);
+  assert.equal(r.floorGap, -25);
   assert.equal(180 * 4 * 5 * 52, 187200);
   assert.ok(md.includes('年薪 180 × 4 × 5 × 52 = 187,200 元，月平均 15,600 元'));
 });
@@ -171,7 +171,7 @@ test('minimum wage lines: the monthly floor is exactly 29,500 and the hourly flo
 });
 
 test('換算對照表: every row of the table', () => {
-  for (const monthly of [29500, 32000, 36000, 40000, 50000, 60000]) {
+  for (const monthly of [30900, 32000, 36000, 40000, 50000, 60000]) {
     const r = convertSalary({ basis: 'monthly', amount: monthly });
     const row = `| ${f(monthly)} | ${f2(r.daily)} | ${f2(r.hourly)} | ${f2((r.hourly * 4) / 3)} | ${f2((r.hourly * 5) / 3)} | ${f(r.annualGross)} |`;
     assert.ok(md.includes(row), row);
